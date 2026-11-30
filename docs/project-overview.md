@@ -2,6 +2,8 @@
 
 A wearable prototype that measures the distance to nearby obstacles and plays an audio cue when something is close.
 
+![Breadboard and perfboard electronics mounted on the assistive glove](../assets/project.webp)
+
 **Stage** · Wearable prototype
 
 ## System overview
@@ -17,3 +19,27 @@ flowchart TD
 
 - An Arduino Nano reads the ultrasonic sensor and triggers prerecorded alerts through a DFPlayer Mini and speaker.
 - The firmware uses separate trigger and reset distances, so the audio does not repeatedly restart when an object sits near the threshold.
+
+## Pin assignments
+
+| Board | Signal | Pin | Notes |
+| --- | --- | --- | --- |
+| Arduino Nano | Ultrasonic trigger | D2 | Arduino output to the ultrasonic sensor trigger. |
+| Arduino Nano | Ultrasonic echo | D3 | Arduino input from the sensor echo. |
+| Arduino Nano | SoftwareSerial receive | D10 | Arduino RX receives from DFPlayer TX. |
+| Arduino Nano | SoftwareSerial transmit | D11 | Arduino TX sends to DFPlayer RX. |
+
+## Setup and verification
+
+1. Use the Arduino Nano sketch and install the DFRobotDFPlayerMini library. Prepare a microSD card with the alert audio expected by the sketch.
+2. Check the distance reading on a bench before enabling the audio module. Confirm a close object triggers the alert and moving it away clears the alert state.
+3. Check that an object close to the threshold does not cause rapid retriggering. Test with a stationary target before trying the wearable prototype.
+
+## Configuration notes
+
+- Pin reference: 3rd_eye_for_blind.ino, SHA-256 prefix 9f2afbbc1387. The hardware documentation identifies an Arduino Nano, HC-SR04, and DFPlayer Mini.
+- The table follows the Nano perspective for serial transmit and receive. Power and speaker connections are outside this firmware-derived table.
+
+## Source files
+
+- [source/firmware/3rd_eye_for_blind/3rd_eye_for_blind.ino](../source/firmware/3rd_eye_for_blind/3rd_eye_for_blind.ino)

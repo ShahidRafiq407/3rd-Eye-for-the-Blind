@@ -102,3 +102,5 @@ flowchart LR
 
 ## License
 Feel free to use and modify this project for educational and open-source purposes.
+
+[Project overview, pin assignments and setup notes](docs/project-overview.md)
