@@ -20,6 +20,15 @@ flowchart TD
 - An Arduino Nano reads the ultrasonic sensor and triggers prerecorded alerts through a DFPlayer Mini and speaker.
 - The firmware uses separate trigger and reset distances, so the audio does not repeatedly restart when an object sits near the threshold.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| Arduino Nano | Reads the distance sensor and handles alert state | Arduino Nano V3 in the project README. |
+| HC-SR04 ultrasonic module | Measures the distance to an obstacle | Separate trigger and echo signals. |
+| DFPlayer Mini | Plays a prerecorded warning | SoftwareSerial connection and microSD audio storage. |
+| Speaker | Outputs the audio alert | 4 Ω or 8 Ω appears in the documented parts list. |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -43,3 +52,15 @@ flowchart TD
 ## Source files
 
 - [source/firmware/3rd_eye_for_blind/3rd_eye_for_blind.ino](../source/firmware/3rd_eye_for_blind/3rd_eye_for_blind.ino)
+
+## Release notes
+
+- The control sketch documents separate distance thresholds for activating and clearing an alert.
+
+## Project images
+
+![Original bench photo of the assistive glove electronics and speaker.](../assets/docs/glove-prototype.webp)
+*Original bench photo of the assistive glove electronics and speaker.*
+
+![Still from the original glove demonstration showing the wearable prototype on a hand.](../assets/docs/wearable-demo-frame.webp)
+*Still from the original glove demonstration showing the wearable prototype on a hand.*
