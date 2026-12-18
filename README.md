@@ -2,6 +2,8 @@
 
 This project is an assistive device designed to help visually impaired individuals navigate their surroundings safely. It uses an ultrasonic sensor to detect obstacles in the user's path and provides auditory feedback (voice alerts) via a DFPlayer Mini and a speaker when an obstacle gets too close.
 
+**Full build guide:** wiring, parts list, firmware notes and bench photos are in the [complete 3rd Eye for the Blind guide on SMB Robotics](https://smbrobotic.com/robotics-build-guides/third-eye-assistive-glove/).
+
 ## Features
 - **Obstacle Detection:** Detects obstacles within 40 cm and plays an alert sound.
 - **Hysteresis:** Resets the alert state only when the obstacle moves further than 50 cm, preventing rapid, annoying repetitive alerts.
@@ -104,3 +106,7 @@ flowchart LR
 Feel free to use and modify this project for educational and open-source purposes.
 
 [Project overview, pin assignments and setup notes](docs/project-overview.md)
+
+## Built by SMB Robotics
+
+This project was built and tested by [SMB Robotics](https://smbrobotic.com/), an engineering team in Pakistan. Browse more open builds in our [ESP32 project ideas we have actually built](https://smbrobotic.com/esp32-project-ideas/). Need a custom version? See our [custom robotics services](https://smbrobotic.com/custom-robotics-services/) and [custom PCB design services](https://smbrobotic.com/custom-pcb-design-services/).
